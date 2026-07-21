@@ -1109,6 +1109,11 @@
           "id": "1657723131421x653713703895564300",
           "title": "What is Product Sense?",
           "subtitle": "Before we get into whether product sense can be learned and how to learn it, we have to understand what it is. Shreyas defines product sense as \"the ability to make correct decisions even when faced with considerable ambiguity\". Below, Jules defines it similarly: \"Product sense is the skill of consistently being able to craft products (or make changes to existing products) that have the intended impact on their users.\""
+        },
+        {
+          "id": "further-reading-product-sense",
+          "title": "Further Reading",
+          "subtitle": "More perspectives worth reading, beyond the sections above."
         }
       ],
       "resources": [
@@ -1151,6 +1156,16 @@
           "jobTitle": "Product",
           "company": "Slack",
           "summary": "Jules' guide on how to develop product sense covers: * What exactly is product sense? * Observe people interacting with products * Deconstruct everyday products * Learn from great product thinkers * Be curious about changes in technology and your domain * How to tell if you're getting better at product sense"
+        },
+        {
+          "sectionId": "further-reading-product-sense",
+          "title": "The definitive guide to mastering product sense interviews",
+          "liveUrl": "https://www.lennysnewsletter.com/p/the-definitive-guide-to-mastering-product-sense-interviews",
+          "archivedUrl": null,
+          "author": "Ben Erez",
+          "jobTitle": "PM Interview Coach, ex-Meta PM",
+          "company": "Self-employed",
+          "summary": "Ben Erez, a former Meta PM turned interview coach, breaks the product sense interview into five scored dimensions — clear communication, product motivation, segmentation, problem identification, and solution development — and gives a concrete template and worked examples for each, plus the specific pitfalls (like asking the interviewer for direction) that cost candidates the offer."
         }
       ],
       "relatedSkills": [
@@ -2758,6 +2773,16 @@
           "jobTitle": "Software Engineer",
           "company": "Nylas",
           "summary": "Annie presents a process called \"Bug Dives\" that her company uses to increase problem solving and collaboration between CS and engineering teams."
+        },
+        {
+          "sectionId": null,
+          "title": "The top 5 things PMs should know about engineering",
+          "liveUrl": "https://www.lennysnewsletter.com/p/the-top-5-things-pms-should-know-about-engineering",
+          "archivedUrl": null,
+          "author": "Justin Gage",
+          "jobTitle": "Growth",
+          "company": "Retool",
+          "summary": "Justin Gage, writer of the Technically newsletter and growth at Retool, breaks down the five technical things every PM should understand to work more effectively with engineers: the company's tech stack, the sensitive/fragile parts of the codebase, the build and deploy process, how to make small code contributions themselves, and the technical fundamentals underneath it all. He gives concrete, non-engineer-friendly ways to learn each one, like reading engineering blogs and inspecting GitHub PRs."
         }
       ],
       "relatedSkills": [
@@ -3638,6 +3663,11 @@
           "id": "podcast-episodes-product-prioritization",
           "title": "Podcast Episodes",
           "subtitle": "From Lenny's Podcast — ranked by YouTube view count."
+        },
+        {
+          "id": "further-reading-product-prioritization",
+          "title": "Further Reading",
+          "subtitle": "More perspectives worth reading, beyond the sections above."
         }
       ],
       "resources": [
@@ -3770,6 +3800,16 @@
           "jobTitle": null,
           "company": "Lenny's Podcast",
           "summary": "Jason Shah has led product teams at Amazon, Airbnb, Microsoft, and Yammer and currently leads the product team at Alchemy (one of the most important web3 infrastructure companies). In addition,..."
+        },
+        {
+          "sectionId": "further-reading-product-prioritization",
+          "title": "Prioritizing at startups",
+          "liveUrl": "https://www.lennysnewsletter.com/p/prioritizing-at-startups",
+          "archivedUrl": null,
+          "author": "Lenny Rachitsky",
+          "jobTitle": "Founder",
+          "company": "Lenny's Newsletter",
+          "summary": "Lenny argues that most prioritization advice is built for mature companies, not pre-PMF startups, and proposes a simpler goal instead: make 10 customers very happy through a SUSS process (Segment, Understand, Solve, Stay focused). He backs the framework with firsthand tactics from the CEOs of Ashby, Vanta, Writer, Zip, and Mage, and the CTO of Stytch, on how they actually prioritized in their earliest days."
         }
       ],
       "relatedSkills": [
@@ -4678,6 +4718,11 @@
           "id": "1567043488443x769497568827408400",
           "title": "Actual PM Levels from Leading Companies",
           "subtitle": "The section has the product management career ladders of top companies that outline the specific job titles and responsibilities at each level, as well as the skills and experience required to progress."
+        },
+        {
+          "id": "further-reading-product-career",
+          "title": "Further Reading",
+          "subtitle": "More perspectives worth reading, beyond the sections above."
         }
       ],
       "resources": [
@@ -4790,6 +4835,16 @@
           "jobTitle": "Head of Product",
           "company": "Gusto",
           "summary": null
+        },
+        {
+          "sectionId": "further-reading-product-career",
+          "title": "Skills PMs need to build",
+          "liveUrl": "https://www.lennysnewsletter.com/p/skills-pms-need-to-build",
+          "archivedUrl": null,
+          "author": "Lenny Rachitsky",
+          "jobTitle": "Founder",
+          "company": "Lenny's Newsletter",
+          "summary": "After analyzing more than twenty PM career ladders from companies like Uber, Slack, Airbnb, Intercom, and Amazon, Lenny distills the ten skills that show up most often — leadership, execution, strategy, communication, and delivering impact chief among them — and the five shifts that separate junior PMs from senior ones (scope, proactivity, consistent impact, autonomy, and mentorship)."
         }
       ],
       "relatedSkills": [
@@ -5361,6 +5416,16 @@
           "jobTitle": "Head of Product",
           "company": "8fit",
           "summary": "Jens-Fabian discusses how product organizations should structure their teams as the company grows. In startups with just a few people, little formal structure is needed as coordination is easy. However, as the number of employees increases, more structure is required so people are not overwhelmed managing relationships. Without subteams, a 100-person company would result in nearly 5,000 individual relationships to coordinate. Therefore, larger product organizations need defined substructures and teams so employees can focus on their work instead of communication. The organizational structure determines who works together on what aspects of product development."
+        },
+        {
+          "sectionId": null,
+          "title": "How Coda builds product",
+          "liveUrl": "https://www.lennysnewsletter.com/p/how-coda-builds-product",
+          "archivedUrl": null,
+          "author": "Lane Shackleton",
+          "jobTitle": "CPO",
+          "company": "Coda",
+          "summary": "Lane Shackleton, Coda's CPO, walks through how the company plans (Big Bets rolling into 'Quarterly Plus' OKRs), runs product reviews (the Catalyst and Design Huddle forums), and organizes around outcomes with small, autonomous pods of roughly one PM, one designer, and two to four engineers. He also details Coda's asynchronous, doc-first culture and the specific templates the team uses for planning, launches, and decision logs."
         }
       ],
       "relatedSkills": [
@@ -5552,6 +5617,36 @@
           "jobTitle": "Group Product Manager",
           "company": "Affirm",
           "summary": "With a 10-year background in growth product management, Aakash demystifies this field by covering: 1. Key Responsibilities 2. How Time is Split Up by Tasks 3. Skills to Evaluate a Product Growth Manager 4. Flavors of Product Growth"
+        },
+        {
+          "sectionId": null,
+          "title": "Kickstarting and scaling a consumer business—Step 6: SCALE: Build your growth engine",
+          "liveUrl": "https://www.lennysnewsletter.com/p/kickstarting-and-scaling-a-consumer-business-step-6-scale-build-your-growth-engi",
+          "archivedUrl": null,
+          "author": "Lenny Rachitsky",
+          "jobTitle": "Founder",
+          "company": "Lenny's Newsletter",
+          "summary": "The final post in Lenny's six-part series on kickstarting consumer businesses lays out the four sources of self-sustaining growth (virality, SEO, paid, and sales) and why nearly every successful consumer company scales primarily through just one of them. Drawing on interviews with early growth leaders at Airbnb, Instacart, Tinder, Uber, and a dozen other companies, it also introduces the 'Racecar Growth Framework' for thinking about engines, turbo boosts, lubricants, and fuel together."
+        },
+        {
+          "sectionId": null,
+          "title": "Top 5 most interesting things about Booking.com's early growth strategy – Issue 46",
+          "liveUrl": "https://www.lennysnewsletter.com/p/top-5-most-interesting-things-about-bookingcoms-early-growth-strategy---issue-46",
+          "archivedUrl": null,
+          "author": "Arthur Kosten",
+          "jobTitle": "Former CMO",
+          "company": "Booking.com",
+          "summary": "Arthur Kosten, Booking.com's CMO from 2003 to 2012, reveals how a two-person team scaled the company's paid-search engine past $100M in annual spend: aligning supply strategy directly behind paid-marketing demand, pursuing 'product-channel fit' through obsessive A/B testing, and turning disadvantages (no access to chain hotels) into an advantage by dominating long-tail markets."
+        },
+        {
+          "sectionId": null,
+          "title": "Finding your distribution advantage",
+          "liveUrl": "https://www.lennysnewsletter.com/p/finding-your-distribution-advantage",
+          "archivedUrl": null,
+          "author": "Lenny Rachitsky",
+          "jobTitle": "Founder",
+          "company": "Lenny's Newsletter",
+          "summary": "Lenny lays out seven distribution advantages early-stage startups can use to break through the noise before they can afford to be world-class at a single growth channel: a founder's pre-existing audience, a unique viral loop, being first on an emerging platform, a remarkable story, pre-existing strategic relationships, closing early partnerships, and sheer hustle. He argues that having even one or two of these matters more early on than optimizing any single channel."
         }
       ],
       "relatedSkills": [
@@ -5906,6 +6001,11 @@
           "id": "podcast-episodes-product-market-fit",
           "title": "Podcast Episodes",
           "subtitle": "From Lenny's Podcast — ranked by YouTube view count."
+        },
+        {
+          "id": "further-reading-product-market-fit",
+          "title": "Further Reading",
+          "subtitle": "More perspectives worth reading, beyond the sections above."
         }
       ],
       "resources": [
@@ -6008,6 +6108,16 @@
           "jobTitle": null,
           "company": "Lenny's Podcast",
           "summary": "Luc Levesque is Chief Growth Officer at Shopify and has advised companies like Canva, Twitter, Pinterest, and Patreon on growth and product strategy. Previously he served as an executive at..."
+        },
+        {
+          "sectionId": "further-reading-product-market-fit",
+          "title": "What to ask your users about Product-Market Fit",
+          "liveUrl": "https://www.lennysnewsletter.com/p/what-to-ask-your-users-about-product-market-fit",
+          "archivedUrl": null,
+          "author": "Matt Gallivan",
+          "jobTitle": "Director of Research",
+          "company": "Slack",
+          "summary": "Matt Gallivan, a longtime research leader at NPR, Facebook, Airbnb, and Slack, lays out the specific questions to ask users to gauge product-market fit — from Sean Ellis's 'how disappointed' question to a behavioral prompt about what they actually used last time — plus two questions he recommends avoiding (NPS, and simply asking people what they want). He explains what genuine affection, relative utility, and behavioral evidence of switching away from alternatives actually look like, versus the false comfort of surface-level enthusiasm."
         }
       ],
       "relatedSkills": [],
@@ -6760,6 +6870,11 @@
           "id": "podcast-episodes-influence",
           "title": "Podcast Episodes",
           "subtitle": "From Lenny's Podcast — ranked by YouTube view count."
+        },
+        {
+          "id": "further-reading-influence",
+          "title": "Further Reading",
+          "subtitle": "More perspectives worth reading, beyond the sections above."
         }
       ],
       "resources": [
@@ -6772,6 +6887,16 @@
           "jobTitle": null,
           "company": "Lenny's Podcast",
           "summary": "Jeffrey Pfeffer teaches the single most popular (and somewhat controversial) class at Stanford's Graduate School of Business: The Paths to Power. He's also the author of 16 books, including..."
+        },
+        {
+          "sectionId": "further-reading-influence",
+          "title": "A PM's guide to influence",
+          "liveUrl": "https://www.lennysnewsletter.com/p/a-pms-guide-to-influence",
+          "archivedUrl": null,
+          "author": "Jules Walter",
+          "jobTitle": "Product Leader, Gemini",
+          "company": "Google",
+          "summary": "Jules Walter, a product leader on Google's Gemini team who previously led growth and monetization efforts at Slack, shares five concrete tactics for winning cross-functional alignment: gathering intel on how each stakeholder decides, framing proposals around their priorities rather than your own, lining up supporters and addressing detractors before the real meeting, making people feel heard, and tightly managing the clock. He illustrates each tactic with real examples, including how he helped shift Slack's monetization strategy and later negotiated the infrastructure and policy changes needed to launch NFL Sunday Ticket on YouTube."
         }
       ],
       "relatedSkills": [],
@@ -7012,6 +7137,11 @@
           "id": "podcast-episodes-business-strategy",
           "title": "Podcast Episodes",
           "subtitle": "From Lenny's Podcast — ranked by YouTube view count."
+        },
+        {
+          "id": "further-reading-business-strategy",
+          "title": "Further Reading",
+          "subtitle": "More perspectives worth reading, beyond the sections above."
         }
       ],
       "resources": [
@@ -7074,6 +7204,16 @@
           "jobTitle": null,
           "company": "Lenny's Podcast",
           "summary": "Jason Feifer is the editor in chief of Entrepreneur magazine and a former editor at Fast Company. He's also a podcast host, book author, keynote speaker, and startup advisor. Every week,..."
+        },
+        {
+          "sectionId": "further-reading-business-strategy",
+          "title": "This Week #12: Expanding your business internationally 🌏",
+          "liveUrl": "https://www.lennysnewsletter.com/p/this-week-12-expanding-your-business-internationally",
+          "archivedUrl": null,
+          "author": "Christopher Cederskog & Georg Bauser",
+          "jobTitle": "Co-founders",
+          "company": "Expansion Partner",
+          "summary": "Christopher Cederskog and Georg Bauser, who built Airbnb's early European business, lay out a framework for deciding whether, where, and how to expand a marketplace internationally: clarifying the why (market size, network effects, competitive defense), ranking target markets on short- and long-term fit, and sequencing the harder changes (business model, product) before the easier ones (distribution, org structure)."
         }
       ],
       "relatedSkills": [],
@@ -7306,6 +7446,11 @@
           "id": "podcast-episodes-marketplaces",
           "title": "Podcast Episodes",
           "subtitle": "From Lenny's Podcast — ranked by YouTube view count."
+        },
+        {
+          "id": "further-reading-marketplaces",
+          "title": "Further Reading",
+          "subtitle": "More perspectives worth reading, beyond the sections above."
         }
       ],
       "resources": [
@@ -7318,6 +7463,16 @@
           "jobTitle": null,
           "company": "Lenny's Podcast",
           "summary": "Dan Hockenmaier is an expert on marketplace strategy and growth. He was previously the Director of Growth at Thumbtack as well as a partner at Reforge, where he co-created the monetization..."
+        },
+        {
+          "sectionId": "further-reading-marketplaces",
+          "title": "This Week #2: Tackling the chicken-and-egg problem, building a growth team from scratch, and addressing overlap with PM peers 🤔",
+          "liveUrl": "https://www.lennysnewsletter.com/p/this-week-2-tackling-the-chicken-and-egg-problem-building-a-growth-team-from-scr",
+          "archivedUrl": null,
+          "author": "Lenny Rachitsky",
+          "jobTitle": "Founder",
+          "company": "Lenny's Newsletter",
+          "summary": "Lenny answers a reader question on solving the chicken-and-egg problem in a two-sided marketplace, laying out five common tactics for deciding which side to bootstrap first — single-player mode, paying one or both sides, using employees as early supply, and focusing on one market or niche before expanding — with examples from OpenTable, GrubHub, Uber, Airbnb, and Rover."
         }
       ],
       "relatedSkills": [],
@@ -7334,6 +7489,11 @@
           "id": "podcast-episodes-team-building",
           "title": "Podcast Episodes",
           "subtitle": "From Lenny's Podcast — ranked by YouTube view count."
+        },
+        {
+          "id": "further-reading-team-building",
+          "title": "Further Reading",
+          "subtitle": "More perspectives worth reading, beyond the sections above."
         }
       ],
       "resources": [
@@ -7436,6 +7596,16 @@
           "jobTitle": null,
           "company": "Lenny's Podcast",
           "summary": "Hila Qu is an Executive in Residence at Reforge as well as a renowned growth advisor, angel investor, and published author (her book about growth was named one of the top 10 business books..."
+        },
+        {
+          "sectionId": "further-reading-team-building",
+          "title": "How to debug a team that isn't working: the Waterline Model",
+          "liveUrl": "https://www.lennysnewsletter.com/p/how-to-debug-a-team-that-isnt-working",
+          "archivedUrl": null,
+          "author": "Molly Graham",
+          "jobTitle": "Founder",
+          "company": "Glue Club",
+          "summary": "Molly Graham introduces the Waterline Model, a diagnostic tool for figuring out why a team is underperforming before jumping to 'this person isn't strong enough.' It walks through four layers to check in order — structure, dynamics, interpersonal, and individual — with the rule 'snorkel before you scuba': rule out shared systems issues before diagnosing personalities."
         }
       ],
       "relatedSkills": [],
@@ -7452,6 +7622,11 @@
           "id": "podcast-episodes-company-culture",
           "title": "Podcast Episodes",
           "subtitle": "From Lenny's Podcast — ranked by YouTube view count."
+        },
+        {
+          "id": "further-reading-company-culture",
+          "title": "Further Reading",
+          "subtitle": "More perspectives worth reading, beyond the sections above."
         }
       ],
       "resources": [
@@ -7554,6 +7729,16 @@
           "jobTitle": null,
           "company": "Lenny's Podcast",
           "summary": "Logan Kilpatrick leads developer relations at OpenAI, supporting developers building with the OpenAI API and ChatGPT. He is also on the board of directors at NumFOCUS, the nonprofit organization..."
+        },
+        {
+          "sectionId": "further-reading-company-culture",
+          "title": "The unconventional Palantir principles that catalyzed a generation of startups",
+          "liveUrl": "https://www.lennysnewsletter.com/p/the-unconventional-palantir-principles-that-catalyzed-a-generation-of-startups",
+          "archivedUrl": null,
+          "author": "Adam Judelson",
+          "jobTitle": "Founder",
+          "company": "First Principles",
+          "summary": "Adam Judelson, who led product for Palantir's Gotham platform for seven years, compiles the unconventional principles — forward-deploying engineers into customer problems, building products with compounding data or network-effect advantages, and rejecting heavy process in favor of first-principles thinking — that Palantir alumni carried into founding nine unicorns and 100+ venture-backed companies."
         }
       ],
       "relatedSkills": [],
