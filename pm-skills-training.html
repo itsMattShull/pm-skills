@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Management Skills by Level</title>
+<style>
+  :root {
+    --bg: #f7f7f8;
+    --panel: #ffffff;
+    --border: #e2e2e6;
+    --text: #1c1c1f;
+    --text-dim: #5a5a63;
+    --text-faint: #8a8a93;
+    --accent: #3457d5;
+    --accent-soft: #e7ecfc;
+    --mark-full: #3457d5;
+    --mark-carried: #b7c4f2;
+    --mark-empty: #e9e9ee;
+    --code-bg: #f0f0f3;
+    --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 1px 8px rgba(0,0,0,0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17181c;
+      --panel: #212226;
+      --border: #34353b;
+      --text: #ececef;
+      --text-dim: #b3b3ba;
+      --text-faint: #86868f;
+      --accent: #7c94f5;
+      --accent-soft: #2a2f4a;
+      --mark-full: #7c94f5;
+      --mark-carried: #3d4260;
+      --mark-empty: #2c2d33;
+      --code-bg: #292a2f;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 1px 8px rgba(0,0,0,0.3);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  a { color: var(--accent); }
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+  }
+  header.top {
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: 1.5rem;
+    margin: 0 0 4px;
+  }
+  .subtitle {
+    color: var(--text-dim);
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+  }
+  .attribution {
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    border-left: 3px solid var(--border);
+    padding: 6px 10px;
+    margin-bottom: 16px;
+    background: var(--panel);
+    border-radius: 0 4px 4px 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    box-shadow: var(--shadow);
+  }
+  .legend-item { display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .swatch {
+    width: 14px; height: 14px;
+    border-radius: 4px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .swatch.full { background: var(--mark-full); }
+  .swatch.carried { background: var(--mark-carried); }
+  .swatch.empty { background: var(--mark-empty); border: 1px solid var(--border); }
+  .toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  #searchInput {
+    flex: 1;
+    max-width: 340px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 0.9rem;
+  }
+  #searchInput:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  .matrix-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+  table.matrix {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 720px;
+  }
+  table.matrix th, table.matrix td {
+    padding: 9px 12px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+  table.matrix th.skillCol, table.matrix td.skillCol {
+    text-align: left;
+    min-width: 240px;
+  }
+  table.matrix thead th {
+    background: var(--panel);
+    color: var(--text-dim);
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    position: sticky;
+    top: 0;
+  }
+  tr.categoryRow td {
+    background: var(--accent-soft);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    padding: 8px 12px;
+  }
+  tr.skillRow:hover td { background: var(--accent-soft); }
+  .skillLink {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+  }
+  .skillLink:hover { color: var(--accent); text-decoration: underline; }
+  .mark {
+    width: 16px; height: 16px;
+    border-radius: 5px;
+    display: inline-block;
+  }
+  .mark.full { background: var(--mark-full); }
+  .mark.carried { background: var(--mark-carried); }
+  .mark.empty { background: var(--mark-empty); border: 1px solid var(--border); }
+  tr.hiddenRow { display: none; }
+
+  /* Detail view */
+  #skillView { display: none; }
+  .backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 0.9rem;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 16px;
+  }
+  .skillHeader {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .categoryBadge {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+  }
+  .skillHeader h2 { margin: 0 0 8px; font-size: 1.35rem; }
+  .skillDesc { color: var(--text-dim); margin: 0 0 14px; }
+  .levelChips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .levelChip {
+    font-size: 0.75rem;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: var(--mark-empty);
+    color: var(--text-faint);
+    border: 1px solid var(--border);
+  }
+  .levelChip.introduced { background: var(--mark-full); color: #fff; border-color: var(--mark-full); }
+  .levelChip.carried { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft); }
+
+  .section { margin-bottom: 22px; }
+  .section h3 { font-size: 1.02rem; margin: 0 0 4px; }
+  .section .sectionSubtitle { color: var(--text-dim); font-size: 0.88rem; margin: 0 0 12px; }
+
+  .resourceCard {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .resourceTitleRow { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .resourceTitleRow a.mainLink { font-weight: 600; text-decoration: none; }
+  .resourceTitleRow a.mainLink:hover { text-decoration: underline; }
+  .archivedLink { font-size: 0.76rem; color: var(--text-faint); text-decoration: none; }
+  .archivedLink:hover { text-decoration: underline; }
+  .resourceMeta { font-size: 0.8rem; color: var(--text-faint); margin: 3px 0 8px; }
+  .resourceSummary { margin: 0; color: var(--text-dim); font-size: 0.9rem; }
+
+  .relatedWrap { margin-top: 24px; }
+  .relatedWrap h3 { font-size: 0.95rem; margin: 0 0 8px; color: var(--text-dim); }
+  .relatedChips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .relatedChip {
+    font-size: 0.82rem;
+    padding: 5px 11px;
+    border-radius: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .relatedChip:hover { border-color: var(--accent); color: var(--accent); }
+  .relatedMore { font-size: 0.78rem; color: var(--text-faint); align-self: center; }
+
+  .noResources { color: var(--text-faint); font-style: italic; }
+  footer.appFooter {
+    margin-top: 40px;
+    font-size: 0.75rem;
+    color: var(--text-faint);
+    text-align: center;
+  }
+
+  /* Header actions */
+  .headerTop { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .headerActions { display: flex; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+  .btn {
+    font: inherit; font-size: 0.85rem; font-weight: 600;
+    padding: 9px 14px; border-radius: 8px; border: 1px solid var(--border);
+    cursor: pointer; background: var(--panel); color: var(--text);
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.btnPrimary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.btnPrimary:hover { opacity: 0.92; color: #fff; }
+  .btn.btnSmall { padding: 5px 10px; font-size: 0.78rem; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn:disabled:hover { border-color: var(--border); color: var(--text); }
+
+  /* Assessments view */
+  #assessmentsView { display: none; }
+  .assessEmpty { text-align: center; padding: 60px 20px; color: var(--text-dim); }
+  .assessEmpty h2 { color: var(--text); margin-bottom: 8px; }
+  .draftBanner {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 8px;
+    padding: 10px 14px; margin-bottom: 16px; font-size: 0.88rem; color: var(--accent);
+  }
+  .assessToolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .assessNote { font-size: 0.78rem; color: var(--text-faint); max-width: 460px; }
+  .summaryBar {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .summaryStat { display: flex; flex-direction: column; gap: 2px; }
+  .summaryStat .statLabel { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-faint); }
+  .summaryStat .statValue { font-size: 1.15rem; font-weight: 700; }
+  .historyScroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); box-shadow: var(--shadow); }
+  table.historyTable { border-collapse: collapse; width: 100%; min-width: 640px; }
+  table.historyTable th, table.historyTable td {
+    padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 0.82rem; text-align: center; white-space: nowrap;
+  }
+  table.historyTable th.skillCol, table.historyTable td.skillCol { text-align: left; min-width: 220px; white-space: normal; }
+  table.historyTable thead th { background: var(--panel); position: sticky; top: 0; }
+  .colHeaderRole { display: block; font-weight: 400; font-size: 0.7rem; color: var(--text-faint); }
+  .colDeleteBtn { background: none; border: none; color: var(--text-faint); cursor: pointer; font-size: 0.85rem; margin-left: 6px; }
+  .colDeleteBtn:hover { color: #c0392b; }
+  tr.avgRow td { background: var(--accent-soft); font-weight: 700; }
+  tr.categoryRow.historyCategoryRow td { text-align: left; }
+  .cellValue { display: inline-flex; align-items: center; gap: 4px; }
+  .trendUp { color: #2e8b57; }
+  .trendDown { color: #c0392b; }
+  .trendFlat { color: var(--text-faint); }
+  .skippedGlyph { color: var(--text-faint); font-style: italic; font-size: 0.78rem; }
+
+  /* Modal */
+  .modalOverlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+    align-items: center; justify-content: center; z-index: 100; padding: 20px;
+  }
+  .modalOverlay.open { display: flex; }
+  .modalDialog {
+    background: var(--panel); border-radius: 12px; max-width: 640px; width: 100%; max-height: 88vh;
+    display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,0.25);
+  }
+  .modalHeader { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .modalStepList { display: flex; gap: 4px; flex-wrap: wrap; }
+  .stepDot {
+    width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--mark-empty); color: var(--text-faint); font-size: 0.68rem;
+    display: flex; align-items: center; justify-content: center; cursor: default; flex-shrink: 0;
+  }
+  .stepDot.reached { cursor: pointer; background: var(--panel); border-color: var(--accent); color: var(--accent); }
+  .stepDot.current { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .stepDot.answered { background: var(--mark-carried); color: var(--text); border-color: var(--mark-carried); }
+  .modalClose { background: none; border: none; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--text-faint); padding: 2px 6px; }
+  .modalClose:hover { color: var(--text); }
+  .modalBody { padding: 20px; overflow-y: auto; }
+  .roleGrid { display: flex; flex-direction: column; gap: 8px; }
+  .roleOption { text-align: left; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); cursor: pointer; font: inherit; color: var(--text); }
+  .roleOption:hover { border-color: var(--accent); color: var(--accent); }
+  .stepCategoryBadge { margin-bottom: 6px; }
+  .stepSkillName { font-size: 1.15rem; margin: 0 0 8px; }
+  .stepDesc { color: var(--text-dim); font-size: 0.9rem; margin: 0 0 10px; }
+  .stepExample { background: var(--code-bg); border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; color: var(--text-dim); margin-bottom: 16px; }
+  .stepExample b { color: var(--text); }
+  .ratingRow { display: flex; gap: 8px; margin-bottom: 8px; }
+  .ratingBtn {
+    flex: 1; padding: 10px 4px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel); cursor: pointer; font: inherit; font-weight: 700; color: var(--text);
+  }
+  .ratingBtn:hover { border-color: var(--accent); }
+  .ratingBtn.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .ratingAnchors { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--text-faint); margin-bottom: 18px; }
+  .ratingAnchors span { max-width: 90px; text-align: center; }
+  .stretchNote { font-size: 0.8rem; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; }
+  .modalFooter { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-top: 1px solid var(--border); gap: 8px; }
+  .reviewList { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+  .reviewRow { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; gap: 10px; }
+  .reviewRow .reviewScore { font-weight: 700; flex-shrink: 0; }
+  .reviewRow .reviewEdit { background: none; border: none; color: var(--accent); cursor: pointer; font-size: 0.78rem; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="headerTop">
+      <div>
+        <h1>Product Management Skills by Level</h1>
+        <p class="subtitle">A skill framework across 5 PM seniority levels — click any skill to see curated resources for learning it.</p>
+      </div>
+      <div class="headerActions">
+        <button class="btn btnPrimary" id="takeAssessmentBtn">Take Assessment</button>
+        <button class="btn" id="viewAssessmentsBtn">View Assessments</button>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><span class="swatch full"></span> Core focus starts at this level</div>
+      <div class="legend-item"><span class="swatch carried"></span> Still expected — bar keeps rising with seniority</div>
+      <div class="legend-item"><span class="swatch empty"></span> Not yet expected</div>
+      <div class="legend-item" style="color:var(--text-faint)">Click a skill name to see its learning resources.</div>
+    </div>
+  </header>
+
+  <main id="matrixView">
+    <div class="toolbar">
+      <input id="searchInput" type="text" placeholder="Filter skills by name…" autocomplete="off">
+    </div>
+    <div class="matrix-scroll">
+      <table class="matrix" id="matrixTable">
+        <thead>
+          <tr id="headRow">
+            <th class="skillCol">Skill</th>
+          </tr>
+        </thead>
+        <tbody id="matrixBody"><tr><td colspan="6" style="padding:40px;text-align:center;color:var(--text-faint)">Loading skills…</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+
+  <main id="skillView">
+    <button class="backLink" id="backBtn">&larr; Back to matrix</button>
+    <div id="skillContent"></div>
+  </main>
+
+  <main id="assessmentsView">
+    <button class="backLink" id="assessBackBtn">&larr; Back to matrix</button>
+    <div id="assessmentsContent"></div>
+  </main>
+
+  <footer class="appFooter">Offline training reference — all external links open the original source in a new tab.</footer>
+</div>
+
+<div class="modalOverlay" id="assessModalOverlay" aria-hidden="true">
+  <div class="modalDialog" role="dialog" aria-modal="true" aria-labelledby="modalStepTitle">
+    <div class="modalHeader">
+      <div class="modalStepList" id="modalStepList"></div>
+      <button class="modalClose" id="modalCloseBtn" aria-label="Close">&times;</button>
+    </div>
+    <div class="modalBody" id="modalBody"></div>
+    <div class="modalFooter" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+let DATA = null;
+function levelIntroducedIndex(flags) {
+  for (let i = 0; i < flags.length; i++) if (flags[i]) return i;
+  return -1;
+}
+
+function renderMatrixHead() {
+  const headRow = document.getElementById('headRow');
+  DATA.levels.forEach(lvl => {
+    const th = document.createElement('th');
+    th.textContent = lvl;
+    headRow.appendChild(th);
+  });
+}
+
+function renderMatrixBody() {
+  const body = document.getElementById('matrixBody');
+  body.innerHTML = '';
+  DATA.categories.forEach(cat => {
+    const catRow = document.createElement('tr');
+    catRow.className = 'categoryRow';
+    catRow.dataset.category = cat.name;
+    const td = document.createElement('td');
+    td.colSpan = DATA.levels.length + 1;
+    td.textContent = cat.name;
+    catRow.appendChild(td);
+    body.appendChild(catRow);
+
+    cat.skills.forEach(slug => {
+      const skill = DATA.skills[slug];
+      const flags = DATA.matrix[skill.name] || DATA.levels.map(() => false);
+      const introducedAt = levelIntroducedIndex(flags);
+
+      const row = document.createElement('tr');
+      row.className = 'skillRow';
+      row.dataset.name = skill.name.toLowerCase();
+      row.dataset.category = cat.name;
+
+      const nameTd = document.createElement('td');
+      nameTd.className = 'skillCol';
+      const btn = document.createElement('button');
+      btn.className = 'skillLink';
+      btn.textContent = skill.name;
+      btn.addEventListener('click', () => { location.hash = '#skill=' + slug; });
+      nameTd.appendChild(btn);
+      row.appendChild(nameTd);
+
+      flags.forEach((active, i) => {
+        const td = document.createElement('td');
+        const mark = document.createElement('span');
+        if (active && i === introducedAt) mark.className = 'mark full';
+        else if (active) mark.className = 'mark carried';
+        else mark.className = 'mark empty';
+        td.appendChild(mark);
+        row.appendChild(td);
+      });
+
+      body.appendChild(row);
+    });
+  });
+}
+
+function applyFilter() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const rows = document.querySelectorAll('#matrixBody tr.skillRow');
+  const visibleCats = new Set();
+  rows.forEach(row => {
+    const match = !q || row.dataset.name.includes(q);
+    row.classList.toggle('hiddenRow', !match);
+    if (match) visibleCats.add(row.dataset.category);
+  });
+  document.querySelectorAll('#matrixBody tr.categoryRow').forEach(catRow => {
+    catRow.classList.toggle('hiddenRow', !visibleCats.has(catRow.dataset.category));
+  });
+}
+
+function renderSkillDetail(slug) {
+  const skill = DATA.skills[slug];
+  const content = document.getElementById('skillContent');
+  if (!skill) {
+    content.innerHTML = '<p>Skill not found.</p>';
+    return;
+  }
+  const flags = DATA.matrix[skill.name] || DATA.levels.map(() => false);
+  const introducedAt = levelIntroducedIndex(flags);
+
+  let html = '';
+  html += `<div class="skillHeader">`;
+  html += `<div class="categoryBadge">${escapeHtml(skill.category)}</div>`;
+  html += `<h2>${escapeHtml(skill.name)}</h2>`;
+  if (skill.description) html += `<p class="skillDesc">${escapeHtml(skill.description)}</p>`;
+  html += `<div class="levelChips">`;
+  DATA.levels.forEach((lvl, i) => {
+    let cls = '';
+    if (i === introducedAt) cls = 'introduced';
+    else if (flags[i]) cls = 'carried';
+    html += `<span class="levelChip ${cls}">${escapeHtml(lvl)}</span>`;
+  });
+  html += `</div></div>`;
+
+  if (!skill.resources.length) {
+    html += `<p class="noResources">No curated resources were recovered for this skill.</p>`;
+  } else if (!skill.sections.length || skill.resources.every(r => !r.sectionId)) {
+    html += renderResourceGroup(skill.resources);
+  } else {
+    skill.sections.forEach(sec => {
+      const secResources = skill.resources.filter(r => r.sectionId === sec.id);
+      if (!secResources.length) return;
+      html += `<div class="section">`;
+      html += `<h3>${escapeHtml(sec.title || '')}</h3>`;
+      if (sec.subtitle) html += `<p class="sectionSubtitle">${escapeHtml(sec.subtitle)}</p>`;
+      html += renderResourceGroup(secResources);
+      html += `</div>`;
+    });
+    const orphans = skill.resources.filter(r => !skill.sections.some(sec => sec.id === r.sectionId));
+    if (orphans.length) html += renderResourceGroup(orphans);
+  }
+
+  if (skill.relatedSkills.length) {
+    html += `<div class="relatedWrap"><h3>Related Skills</h3><div class="relatedChips">`;
+    skill.relatedSkills.forEach(rel => {
+      html += `<a class="relatedChip" data-slug="${escapeHtml(rel.slug)}" href="#skill=${escapeHtml(rel.slug)}">${escapeHtml(rel.name)}</a>`;
+    });
+    if (skill.relatedSkillsTotal > skill.relatedSkills.length) {
+      html += `<span class="relatedMore">+${skill.relatedSkillsTotal - skill.relatedSkills.length} more in this framework</span>`;
+    }
+    html += `</div></div>`;
+  }
+
+  content.innerHTML = html;
+}
+
+function renderResourceGroup(resources) {
+  let html = '';
+  resources.forEach(r => {
+    html += `<div class="resourceCard">`;
+    html += `<div class="resourceTitleRow">`;
+    html += `<a class="mainLink" href="${escapeAttr(r.liveUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(r.title || r.liveUrl)}</a>`;
+    if (r.archivedUrl) html += `<a class="archivedLink" href="${escapeAttr(r.archivedUrl)}" target="_blank" rel="noopener noreferrer">(archived copy)</a>`;
+    html += `</div>`;
+    const metaParts = [r.author, r.jobTitle, r.company].filter(Boolean);
+    if (metaParts.length) html += `<div class="resourceMeta">${escapeHtml(metaParts.join(', '))}</div>`;
+    if (r.summary) html += `<p class="resourceSummary">${escapeHtml(r.summary)}</p>`;
+    html += `</div>`;
+  });
+  return html;
+}
+
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function escapeAttr(s) { return escapeHtml(s); }
+
+function route() {
+  const hash = location.hash;
+  const matrixView = document.getElementById('matrixView');
+  const skillView = document.getElementById('skillView');
+  const assessmentsView = document.getElementById('assessmentsView');
+  if (hash.startsWith('#skill=')) {
+    const slug = decodeURIComponent(hash.slice('#skill='.length));
+    if (DATA.skills[slug]) {
+      renderSkillDetail(slug);
+      matrixView.style.display = 'none';
+      skillView.style.display = 'block';
+      assessmentsView.style.display = 'none';
+      window.scrollTo(0, 0);
+      return;
+    }
+  }
+  if (hash === '#assessments') {
+    renderAssessmentsView();
+    matrixView.style.display = 'none';
+    skillView.style.display = 'none';
+    assessmentsView.style.display = 'block';
+    window.scrollTo(0, 0);
+    return;
+  }
+  matrixView.style.display = 'block';
+  skillView.style.display = 'none';
+  assessmentsView.style.display = 'none';
+}
+
+/* ---------- Self-assessment feature ---------- */
+
+const ASSESSMENTS_KEY = 'pmSkillsAssessments';
+const DRAFT_KEY = 'pmSkillsAssessmentDraft';
+let wizard = null;
+
+function loadAssessments() {
+  try { return JSON.parse(localStorage.getItem(ASSESSMENTS_KEY)) || []; }
+  catch (e) { return []; }
+}
+function saveAssessments(list) { localStorage.setItem(ASSESSMENTS_KEY, JSON.stringify(list)); }
+function loadDraft() {
+  try { return JSON.parse(localStorage.getItem(DRAFT_KEY)); }
+  catch (e) { return null; }
+}
+function persistDraft() {
+  if (!wizard || !wizard.role) return;
+  localStorage.setItem(DRAFT_KEY, JSON.stringify({ role: wizard.role, phase: wizard.phase, index: wizard.index, answers: wizard.answers }));
+}
+function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
+
+function orderedSkillSlugs() {
+  const out = [];
+  DATA.categories.forEach(cat => cat.skills.forEach(slug => out.push(slug)));
+  return out;
+}
+function coreSkillsForRole(role) {
+  const idx = DATA.levels.indexOf(role);
+  return orderedSkillSlugs().filter(slug => {
+    const flags = DATA.matrix[DATA.skills[slug].name];
+    return flags && flags[idx];
+  });
+}
+function stretchSkillsForRole(role) {
+  const idx = DATA.levels.indexOf(role);
+  if (idx < 0 || idx >= DATA.levels.length - 1) return [];
+  return orderedSkillSlugs().filter(slug => {
+    const flags = DATA.matrix[DATA.skills[slug].name];
+    return flags && !flags[idx] && flags[idx + 1];
+  });
+}
+
+function openAssessmentModal() {
+  const draft = loadDraft();
+  if (draft) {
+    wizard = { role: draft.role, phase: 'resumePrompt', resumeState: draft, index: 0, answers: {}, coreSlugs: [], stretchSlugs: [] };
+  } else {
+    wizard = { phase: 'role', role: null, index: 0, answers: {}, coreSlugs: [], stretchSlugs: [] };
+  }
+  const overlay = document.getElementById('assessModalOverlay');
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+  renderModal();
+}
+function closeModal() {
+  const overlay = document.getElementById('assessModalOverlay');
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden', 'true');
+}
+
+function currentStepList() {
+  return wizard.phase === 'stretch' ? wizard.stretchSlugs : wizard.coreSlugs;
+}
+
+function advanceStep(list) {
+  if (wizard.index < list.length - 1) {
+    wizard.index += 1;
+  } else if (wizard.phase === 'core') {
+    if (wizard.stretchSlugs.length) { wizard.phase = 'stretch'; wizard.index = 0; }
+    else { wizard.phase = 'review'; }
+  } else if (wizard.phase === 'stretch') {
+    wizard.phase = 'review';
+  }
+  persistDraft();
+  renderModal();
+}
+function goBackStep() {
+  if (wizard.index > 0) {
+    wizard.index -= 1;
+  } else if (wizard.phase === 'stretch') {
+    wizard.phase = 'core';
+    wizard.index = wizard.coreSlugs.length - 1;
+  }
+  persistDraft();
+  renderModal();
+}
+
+function isReachable(step) {
+  if (wizard.phase === 'review') return true;
+  if (step.phase === 'core') return wizard.phase === 'core' ? step.idx <= wizard.index : true;
+  if (step.phase === 'stretch') return wizard.phase === 'stretch' ? step.idx <= wizard.index : wizard.phase === 'review';
+  return false;
+}
+
+function renderStepDots() {
+  const stepList = document.getElementById('modalStepList');
+  stepList.innerHTML = '';
+  const combined = wizard.coreSlugs.map((slug, i) => ({ slug, phase: 'core', idx: i }))
+    .concat(wizard.stretchSlugs.map((slug, i) => ({ slug, phase: 'stretch', idx: i })));
+  combined.forEach((step, flatIdx) => {
+    const dot = document.createElement('span');
+    const answer = wizard.answers[step.slug];
+    const answered = answer && answer.value != null;
+    const isCurrent = wizard.phase === step.phase && wizard.index === step.idx;
+    let cls = 'stepDot';
+    if (isCurrent) cls += ' current';
+    else if (answered) cls += ' answered reached';
+    else if (isReachable(step)) cls += ' reached';
+    dot.className = cls;
+    dot.textContent = flatIdx + 1;
+    if (cls.indexOf('reached') !== -1 || isCurrent) {
+      dot.addEventListener('click', () => { wizard.phase = step.phase; wizard.index = step.idx; renderModal(); });
+    }
+    stepList.appendChild(dot);
+  });
+}
+
+function reviewRowHtml(skill, ans, phase, idx) {
+  return `<div class="reviewRow"><span>${escapeHtml(skill.name)}</span><span class="reviewScore">${ans.value}/5</span><button class="reviewEdit" data-phase="${phase}" data-index="${idx}">Edit</button></div>`;
+}
+
+function renderModal() {
+  const body = document.getElementById('modalBody');
+  const footer = document.getElementById('modalFooter');
+  document.getElementById('modalStepList').innerHTML = '';
+  footer.innerHTML = '';
+
+  if (wizard.phase === 'resumePrompt') {
+    body.innerHTML = `<p>You have an assessment in progress for <b>${escapeHtml(wizard.role)}</b>. Resume where you left off, or discard it and start fresh?</p>`;
+    footer.innerHTML = `<button class="btn" id="discardDraftBtn">Discard</button><button class="btn btnPrimary" id="resumeDraftBtn">Resume</button>`;
+    document.getElementById('discardDraftBtn').onclick = () => {
+      clearDraft();
+      wizard = { phase: 'role', role: null, index: 0, answers: {}, coreSlugs: [], stretchSlugs: [] };
+      renderModal();
+    };
+    document.getElementById('resumeDraftBtn').onclick = () => {
+      const d = wizard.resumeState;
+      wizard = { role: d.role, phase: d.phase, index: d.index, answers: d.answers, coreSlugs: coreSkillsForRole(d.role), stretchSlugs: stretchSkillsForRole(d.role) };
+      renderModal();
+    };
+    return;
+  }
+
+  if (wizard.phase === 'role') {
+    body.innerHTML = `<h3 id="modalStepTitle">What's your current role?</h3><div class="roleGrid" id="roleGrid"></div>`;
+    const grid = document.getElementById('roleGrid');
+    DATA.levels.forEach(lvl => {
+      const b = document.createElement('button');
+      b.className = 'roleOption';
+      b.textContent = lvl;
+      b.addEventListener('click', () => {
+        wizard.role = lvl;
+        wizard.coreSlugs = coreSkillsForRole(lvl);
+        wizard.stretchSlugs = stretchSkillsForRole(lvl);
+        wizard.phase = wizard.coreSlugs.length ? 'core' : (wizard.stretchSlugs.length ? 'stretch' : 'review');
+        wizard.index = 0;
+        wizard.answers = {};
+        persistDraft();
+        renderModal();
+      });
+      grid.appendChild(b);
+    });
+    return;
+  }
+
+  if (wizard.phase === 'core' || wizard.phase === 'stretch') {
+    const list = currentStepList();
+    const slug = list[wizard.index];
+    const skill = DATA.skills[slug];
+    const answer = wizard.answers[slug];
+    const isStretch = wizard.phase === 'stretch';
+
+    body.innerHTML = `
+      <div class="categoryBadge stepCategoryBadge">${escapeHtml(skill.category)}</div>
+      ${isStretch ? `<div class="stretchNote">Stretch skill — newly expected one level up. Not required yet at ${escapeHtml(wizard.role)}, but rate it if you have relevant experience.</div>` : ''}
+      <h3 class="stepSkillName" id="modalStepTitle">${escapeHtml(skill.name)}</h3>
+      ${skill.description ? `<p class="stepDesc">${escapeHtml(skill.description)}</p>` : ''}
+      <div class="stepExample"><b>Example:</b> ${escapeHtml(skill.example || '')}</div>
+      <div class="ratingRow" id="ratingRow"></div>
+      <div class="ratingAnchors"><span>1 — Not comfortable / haven't done this</span><span>3 — Comfortable with guidance</span><span>5 — Could teach this to others</span></div>
+    `;
+    const row = document.getElementById('ratingRow');
+    for (let v = 1; v <= 5; v++) {
+      const b = document.createElement('button');
+      b.className = 'ratingBtn' + (answer && answer.value === v ? ' selected' : '');
+      b.textContent = String(v);
+      b.addEventListener('click', () => {
+        wizard.answers[slug] = { value: v, stretch: isStretch };
+        persistDraft();
+        renderModal();
+      });
+      row.appendChild(b);
+    }
+
+    const showBack = !(wizard.phase === 'core' && wizard.index === 0);
+    const hasAnswer = !!(answer && answer.value != null);
+    const isLast = wizard.index === list.length - 1;
+    let footerHtml = '<div>';
+    if (showBack) footerHtml += `<button class="btn" id="stepBackBtn">Back</button>`;
+    footerHtml += '</div><div>';
+    if (isStretch) footerHtml += `<button class="btn" id="stepSkipBtn">Skip</button> `;
+    footerHtml += `<button class="btn btnPrimary" id="stepNextBtn"${(!isStretch && !hasAnswer) ? ' disabled' : ''}>${isLast ? 'Continue' : 'Next'}</button>`;
+    footerHtml += '</div>';
+    footer.innerHTML = footerHtml;
+
+    if (showBack) document.getElementById('stepBackBtn').addEventListener('click', goBackStep);
+    if (isStretch) document.getElementById('stepSkipBtn').addEventListener('click', () => {
+      delete wizard.answers[slug];
+      persistDraft();
+      advanceStep(list);
+    });
+    document.getElementById('stepNextBtn').addEventListener('click', () => {
+      if (!isStretch && !hasAnswer) return;
+      advanceStep(list);
+    });
+
+    renderStepDots();
+    return;
+  }
+
+  if (wizard.phase === 'review') {
+    let rows = '';
+    wizard.coreSlugs.forEach((slug, i) => {
+      const ans = wizard.answers[slug] || { value: null };
+      rows += reviewRowHtml(DATA.skills[slug], ans, 'core', i);
+    });
+    wizard.stretchSlugs.forEach((slug, i) => {
+      const ans = wizard.answers[slug];
+      if (!ans || ans.value == null) return;
+      rows += reviewRowHtml(DATA.skills[slug], ans, 'stretch', i);
+    });
+    body.innerHTML = `<h3 id="modalStepTitle">Review your answers</h3><p class="stepDesc">Role: ${escapeHtml(wizard.role)}</p><div class="reviewList">${rows}</div>`;
+    body.querySelectorAll('.reviewEdit').forEach(btn => {
+      btn.addEventListener('click', () => {
+        wizard.phase = btn.dataset.phase;
+        wizard.index = parseInt(btn.dataset.index, 10);
+        renderModal();
+      });
+    });
+    footer.innerHTML = `<button class="btn" id="stepBackBtn">Back</button><button class="btn btnPrimary" id="submitBtn">Submit Assessment</button>`;
+    document.getElementById('stepBackBtn').addEventListener('click', () => {
+      if (wizard.stretchSlugs.length) { wizard.phase = 'stretch'; wizard.index = wizard.stretchSlugs.length - 1; }
+      else { wizard.phase = 'core'; wizard.index = wizard.coreSlugs.length - 1; }
+      renderModal();
+    });
+    document.getElementById('submitBtn').addEventListener('click', submitAssessment);
+    renderStepDots();
+    return;
+  }
+}
+
+function submitAssessment() {
+  const ratings = {};
+  wizard.coreSlugs.forEach(slug => {
+    const ans = wizard.answers[slug];
+    ratings[slug] = { value: ans ? ans.value : null, stretch: false };
+  });
+  wizard.stretchSlugs.forEach(slug => {
+    const ans = wizard.answers[slug];
+    if (ans && ans.value != null) ratings[slug] = { value: ans.value, stretch: true };
+  });
+  const record = {
+    id: 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8),
+    dateISO: new Date().toISOString(),
+    role: wizard.role,
+    skillSnapshot: Object.keys(ratings),
+    ratings: ratings
+  };
+  const list = loadAssessments();
+  list.push(record);
+  saveAssessments(list);
+  clearDraft();
+  wizard = null;
+  closeModal();
+  if (location.hash === '#assessments') renderAssessmentsView();
+}
+
+function averageOfRatings(ratings) {
+  const vals = Object.values(ratings).map(r => r.value).filter(v => v != null);
+  if (!vals.length) return null;
+  return vals.reduce((a, b) => a + b, 0) / vals.length;
+}
+function trendArrowHtml(delta) {
+  if (delta > 0) return '<span class="trendUp">&#9650;</span>';
+  if (delta < 0) return '<span class="trendDown">&#9660;</span>';
+  return '<span class="trendFlat">&#8212;</span>';
+}
+function renderHistoryCell(sortedChronological, assessment, slug) {
+  if (assessment.skillSnapshot.indexOf(slug) === -1) return '<td></td>';
+  const entry = assessment.ratings[slug];
+  if (!entry || entry.value == null) return '<td><span class="skippedGlyph">skipped</span></td>';
+  const idx = sortedChronological.findIndex(a => a.id === assessment.id);
+  let prevVal = null;
+  for (let i = idx - 1; i >= 0; i--) {
+    const e = sortedChronological[i].ratings[slug];
+    if (e && e.value != null) { prevVal = e.value; break; }
+  }
+  const arrow = prevVal != null ? trendArrowHtml(entry.value - prevVal) : '';
+  return `<td><span class="cellValue">${entry.value}${arrow}</span></td>`;
+}
+
+function exportAssessments() {
+  const list = loadAssessments();
+  const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'pm-skills-assessments-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+function handleImportFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const imported = JSON.parse(reader.result);
+      if (!Array.isArray(imported)) throw new Error('not an array');
+      const existing = loadAssessments();
+      const existingIds = new Set(existing.map(a => a.id));
+      const merged = existing.concat(imported.filter(a => a && a.id && !existingIds.has(a.id)));
+      saveAssessments(merged);
+      renderAssessmentsView();
+      alert('Import complete.');
+    } catch (err) {
+      alert("Could not import this file — it doesn't look like a valid assessment export.");
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function wireAssessmentsViewEvents() {
+  const emptyBtn = document.getElementById('emptyTakeBtn');
+  if (emptyBtn) emptyBtn.addEventListener('click', openAssessmentModal);
+  const takeAnotherBtn = document.getElementById('takeAnotherBtn');
+  if (takeAnotherBtn) takeAnotherBtn.addEventListener('click', openAssessmentModal);
+  const draftResumeBtn = document.getElementById('draftResumeBtn2');
+  if (draftResumeBtn) draftResumeBtn.addEventListener('click', openAssessmentModal);
+  const draftDiscardBtn = document.getElementById('draftDiscardBtn2');
+  if (draftDiscardBtn) draftDiscardBtn.addEventListener('click', () => { clearDraft(); renderAssessmentsView(); });
+  document.querySelectorAll('.colDeleteBtn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!confirm('Delete this assessment? This cannot be undone.')) return;
+      const list = loadAssessments().filter(a => a.id !== btn.dataset.id);
+      saveAssessments(list);
+      renderAssessmentsView();
+    });
+  });
+  const exportBtn = document.getElementById('exportBtn');
+  if (exportBtn) exportBtn.addEventListener('click', exportAssessments);
+  const importBtn = document.getElementById('importBtn');
+  const importFile = document.getElementById('importFile');
+  if (importBtn && importFile) {
+    importBtn.addEventListener('click', () => importFile.click());
+    importFile.addEventListener('change', handleImportFile);
+  }
+}
+
+function renderAssessmentsView() {
+  const content = document.getElementById('assessmentsContent');
+  const list = loadAssessments();
+  const draft = loadDraft();
+  let html = '';
+
+  if (draft) {
+    html += `<div class="draftBanner"><span>You have an assessment in progress for <b>${escapeHtml(draft.role)}</b>.</span>
+      <span><button class="btn btnSmall" id="draftDiscardBtn2">Discard</button> <button class="btn btnPrimary btnSmall" id="draftResumeBtn2">Resume</button></span></div>`;
+  }
+
+  if (!list.length) {
+    html += `<div class="assessEmpty"><h2>No assessments yet</h2><p>Take your first self-assessment to start tracking how your comfort with each skill changes over time.</p><button class="btn btnPrimary" id="emptyTakeBtn">Take your first assessment</button></div>`;
+    content.innerHTML = html;
+    wireAssessmentsViewEvents();
+    return;
+  }
+
+  const sorted = list.slice().sort((a, b) => new Date(a.dateISO) - new Date(b.dateISO));
+  const latest = sorted[sorted.length - 1];
+  const latestAvg = averageOfRatings(latest.ratings);
+  let deltaHtml = '—';
+  if (sorted.length > 1) {
+    const prevAvg = averageOfRatings(sorted[sorted.length - 2].ratings);
+    if (prevAvg != null && latestAvg != null) {
+      deltaHtml = trendArrowHtml(latestAvg - prevAvg) + ' vs previous (' + prevAvg.toFixed(1) + ')';
+    }
+  }
+
+  html += `<div class="assessToolbar">
+    <div class="assessNote">Assessments are saved locally in this browser, tied to this exact copy of the file. Opening a different copy, a different browser, or a private window will not show this history — use Export to back it up or move it elsewhere.</div>
+    <div>
+      <button class="btn btnSmall" id="exportBtn">Export</button>
+      <button class="btn btnSmall" id="importBtn">Import</button>
+      <input type="file" id="importFile" accept="application/json" style="display:none">
+      <button class="btn btnPrimary btnSmall" id="takeAnotherBtn">Take Assessment</button>
+    </div>
+  </div>`;
+
+  html += `<div class="summaryBar">
+    <div class="summaryStat"><span class="statLabel">Assessments taken</span><span class="statValue">${sorted.length}</span></div>
+    <div class="summaryStat"><span class="statLabel">Latest average</span><span class="statValue">${latestAvg != null ? latestAvg.toFixed(1) + ' / 5' : '—'}</span></div>
+    <div class="summaryStat"><span class="statLabel">Change</span><span class="statValue">${deltaHtml}</span></div>
+  </div>`;
+
+  const displayOrder = sorted.slice().reverse();
+
+  html += `<div class="historyScroll"><table class="historyTable"><thead><tr><th class="skillCol">Skill</th>`;
+  displayOrder.forEach(a => {
+    const d = new Date(a.dateISO);
+    const dateStr = d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    html += `<th>${dateStr}<span class="colHeaderRole">${escapeHtml(a.role)}</span><button class="colDeleteBtn" data-id="${escapeHtml(a.id)}" title="Delete this assessment">&times;</button></th>`;
+  });
+  html += `</tr></thead><tbody>`;
+
+  DATA.categories.forEach(cat => {
+    const anySkillPresent = cat.skills.some(slug => sorted.some(a => a.skillSnapshot.indexOf(slug) !== -1));
+    if (!anySkillPresent) return;
+    html += `<tr class="categoryRow historyCategoryRow"><td colspan="${displayOrder.length + 1}">${escapeHtml(cat.name)}</td></tr>`;
+    cat.skills.forEach(slug => {
+      const presentAnywhere = sorted.some(a => a.skillSnapshot.indexOf(slug) !== -1);
+      if (!presentAnywhere) return;
+      html += `<tr><td class="skillCol">${escapeHtml(DATA.skills[slug].name)}</td>`;
+      displayOrder.forEach(a => { html += renderHistoryCell(sorted, a, slug); });
+      html += `</tr>`;
+    });
+  });
+
+  html += `<tr class="avgRow"><td class="skillCol">Average</td>`;
+  displayOrder.forEach(a => {
+    const avg = averageOfRatings(a.ratings);
+    html += `<td>${avg != null ? avg.toFixed(1) : '—'}</td>`;
+  });
+  html += `</tr></tbody></table></div>`;
+
+  content.innerHTML = html;
+  wireAssessmentsViewEvents();
+}
+
+document.getElementById('backBtn').addEventListener('click', () => { location.hash = ''; });
+document.getElementById('assessBackBtn').addEventListener('click', () => { location.hash = ''; });
+document.getElementById('searchInput').addEventListener('input', applyFilter);
+document.getElementById('takeAssessmentBtn').addEventListener('click', openAssessmentModal);
+document.getElementById('viewAssessmentsBtn').addEventListener('click', () => { location.hash = '#assessments'; });
+document.getElementById('modalCloseBtn').addEventListener('click', () => {
+  if (wizard && wizard.role && wizard.phase !== 'resumePrompt') {
+    if (confirm('Discard this in-progress assessment? Your answers so far will be lost.')) {
+      clearDraft();
+      closeModal();
+    }
+  } else {
+    closeModal();
+  }
+});
+window.addEventListener('hashchange', route);
+
+fetch('./data.json')
+  .then(r => {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  })
+  .then(data => {
+    DATA = data;
+    renderMatrixHead();
+    renderMatrixBody();
+    route();
+  })
+  .catch(err => {
+    document.getElementById('matrixBody').innerHTML =
+      '<tr><td colspan="6" style="padding:40px;text-align:center;color:var(--text-faint)">' +
+      'Could not load skills data (data.json): ' + err.message + '.<br><br>' +
+      'If you opened this file directly from disk instead of through a web server, that\'s likely why — ' +
+      'browsers block local file access to other local files for security. Open it through its hosted URL ' +
+      '(e.g. the GitHub Pages link) or a local server instead.</td></tr>';
+  });
+</script>
+</body>
+</html>
